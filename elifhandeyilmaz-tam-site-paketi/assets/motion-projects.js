@@ -1,6 +1,12 @@
 (() => {
   const videos = [
     {
+      id: "2k7nKsh5J3c",
+      title: "W Athletic – Yeni Yıl Çekiliş Animasyonu",
+      description: "W Athletic için hazırlanan yeni yıl çekilişini tanıtan dikey sosyal medya animasyonu.",
+      tags: ["Yeni Yıl", "Animasyon", "Sosyal Medya"]
+    },
+    {
       id: "Auo5BAkAt1k",
       title: "Alfa Sigorta – Afet Uyarısı",
       description: "Alfa Sigorta için hazırlanan afet uyarısı konulu dikey bilgilendirme videosu.",
