@@ -334,3 +334,22 @@ body.motion-modal-open {
     top: 12px;
   }
 }
+
+/* Brand navigation stays above the existing video layout. */
+.motion-modal-brands { margin: 0 48px 24px 0; padding: 0 0 18px; border-bottom: 1px solid #dcd8cf; }
+.motion-brand-label { margin: 0 0 10px; color: #586273; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.motion-brand-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.motion-brand-button { display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 12px; color: #142136; background: #fff; border: 1px solid #dcd8cf; border-radius: 10px; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
+.motion-brand-button small { display: grid; place-items: center; color: #586273; font-size: .7rem; min-width: 22px; min-height: 22px; border-radius: 50%; background: #efede7; }
+.motion-brand-button:hover { border-color: #142136; }
+.motion-brand-button[aria-pressed="true"] { color: #fff; background: #142136; border-color: #142136; }
+.motion-brand-button[aria-pressed="true"] small { color: #fff; background: rgba(255,255,255,.16); }
+.motion-brand-button:focus-visible { outline: 2px solid #142136; outline-offset: 3px; }
+.motion-modal-nav:disabled { opacity: .35; cursor: default; background: #fff; color: #142136; border-color: rgba(20,33,54,.2); }
+@media (min-width:761px) { .motion-modal-video { width: min(100%, 390px, calc((100vh - 210px) * .5625)); max-height:none; } }
+@media (max-width:760px) {
+  .motion-modal-brands { margin-right:0; margin-bottom:20px; padding-bottom:14px; }
+  .motion-brand-buttons { gap:6px; }
+  .motion-brand-button { padding:7px 10px; font-size:.78rem; min-height:44px; }
+  .motion-modal-video { width:min(100%,330px,calc(60vh * .5625)); max-height:none; }
+}
