@@ -94,7 +94,8 @@
       event.preventDefault();
       triggeringLink = link;
       title.textContent = link.dataset.videoTitle || (isEnglish ? "Video tutorial" : "Video eğitim");
-      external.href = "https://www.youtube.com/shorts/" + id;
+      external.href = link.href;
+      dialog.classList.toggle("is-landscape", link.dataset.videoLayout === "landscape");
 
       const iframe = document.createElement("iframe");
       iframe.title = title.textContent;

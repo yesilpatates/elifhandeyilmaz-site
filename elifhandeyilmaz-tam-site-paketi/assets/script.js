@@ -40,11 +40,11 @@
   };
 
   const loadMotionProjects = () => {
-    addStylesheet("motion-projects-styles", "assets/motion-projects.css?v=20261224-brand-groups-v1");
+    addStylesheet("motion-projects-styles", "assets/motion-projects.css?v=20261224-youtube-v2");
     if (document.getElementById("motion-projects-script")) return;
     const motionScript = document.createElement("script");
     motionScript.id = "motion-projects-script";
-    motionScript.src = "assets/motion-projects.js?v=20261224-brand-groups-v1";
+    motionScript.src = "assets/motion-projects.js?v=20261224-youtube-v2";
     motionScript.defer = true;
     document.body.appendChild(motionScript);
   };

@@ -291,3 +291,9 @@
 .video-dialog-player iframe { display: block; width: 100%; height: 100%; border: 0; }
 .video-dialog-external { display: block; margin-top: 12px; color: var(--accent-dark); font-size: .8rem; font-weight: 600; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .video-lesson-play { transition: none; } }
+
+.video-lesson-landscape{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);max-width:100%;overflow:hidden}
+.video-lesson-landscape .video-lesson-preview{aspect-ratio:16/9}
+.video-watch-dialog.is-landscape{width:min(900px,calc(100% - 26px))}
+.video-watch-dialog.is-landscape .video-dialog-player{width:min(100%,calc(72dvh * 16 / 9));aspect-ratio:16/9}
+@media(max-width:640px){.video-lesson-landscape{display:flex;flex-direction:column}.video-lesson-landscape .video-lesson-preview{width:100%}}

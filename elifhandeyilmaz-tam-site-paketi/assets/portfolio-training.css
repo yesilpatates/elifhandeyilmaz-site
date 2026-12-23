@@ -26,3 +26,13 @@
 @media(max-width:640px){.ehy-training-grid{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}.ehy-training-body{padding:8px 2px 0}.ehy-training-body strong{font-size:13px}.ehy-training-head{gap:12px}.ehy-training-play{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.ehy-training-card{transition:none}.ehy-training-card:hover{transform:none}}
 
+
+/* Native landscape education, separate from the unchanged portrait grid. */
+.ehy-training-feature{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;gap:16px;max-width:690px;margin-bottom:24px}
+.ehy-training-feature .ehy-training-cover img{aspect-ratio:16/9}
+.ehy-training-feature .ehy-training-body{padding:0}
+.ehy-training-feature .ehy-training-body strong{font-size:clamp(14px,2vw,18px);line-height:1.35}
+.ehy-training-feature .ehy-training-body small{display:block;margin-bottom:6px;color:var(--muted,#64748b);font-size:12px}
+.ehy-training-dialog.is-landscape{width:min(92vw,900px)}
+.ehy-training-dialog.is-landscape .ehy-training-player{width:min(100%,calc(72dvh * 16 / 9));aspect-ratio:16/9;}
+@media(max-width:640px){.ehy-training-feature{grid-template-columns:1fr;gap:8px;max-width:100%}.ehy-training-feature .ehy-training-body{padding:2px}.ehy-training-feature .ehy-training-body strong{font-size:14px}}
