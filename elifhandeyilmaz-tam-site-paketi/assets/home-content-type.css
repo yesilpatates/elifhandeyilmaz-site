@@ -301,3 +301,92 @@ body .button:is(.ehy-shimmer,[data-contact-modal-open]):active { transform: scal
     transform: none !important;
   }
 }
+
+/* Consistent action geometry and brand icons. */
+body :is(.button,.language-switch,.ehy-more,#ehy-filters button,.contact-chip),
+body .hero .hero-actions .button,
+body .contact-picker > .button {
+  border-radius: 10px;
+  border-width: 2px;
+}
+body :is(.language-switch,.ehy-more,#ehy-filters button:not(.ehy-on),.contact-chip[aria-pressed="false"],.button-secondary:not(.ehy-shimmer)) {
+  border-style: solid;
+  border-color: var(--accent);
+}
+body .button-whatsapp,
+body .button-whatsapp:hover {
+  background: #25d366;
+  border: 2px solid #25d366;
+  color: var(--bg);
+}
+body .button-whatsapp:hover {
+  box-shadow: 0 12px 28px rgba(37,211,102,.26);
+}
+body .button .action-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  flex: 0 0 1.15em;
+}
+body .contact-picker > .button { gap: 5px; }
+@media(max-width:420px) {
+  body .contact-picker > .button { white-space: normal; text-align: center; }
+}
+
+/* Guide title occupies the full heading width; its ancillary link fits below. */
+#main-content .education-preview .section-heading.compact {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: end;
+  gap: 5px;
+}
+#main-content .education-preview .section-heading.compact h2 {
+  font-size: clamp(.875rem,6.2cqi,1.5rem);
+  white-space: nowrap;
+  text-wrap: nowrap;
+  line-height: 1.25;
+  max-width: none;
+}
+#main-content .education-preview .section-heading.compact .text-link {
+  justify-self: end;
+  margin: 0;
+}
+
+/* Portfolio categories: keep layout and existing animated outlines,
+   but give each resting tile more visual definition. */
+#main-content .ehy-section .ehy-pf-card {
+  background: var(--surface);
+  border-color: color-mix(in srgb,var(--c) 42%,var(--line));
+  box-shadow: 0 4px 14px rgba(11,22,36,.045);
+}
+#main-content .ehy-section .ehy-pf-card::before {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--c) 13%,transparent);
+}
+#main-content .ehy-section .ehy-pf-card .ehy-go {
+  opacity: 1;
+  transform: none;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+}
+#main-content .ehy-section .ehy-pf-card:is(:hover,:focus-within) {
+  border-color: var(--c);
+  box-shadow: 0 6px 18px color-mix(in srgb,var(--c) 10%,transparent);
+}
+
+/* Keep the single-column guide text within its own panel on all breakpoints. */
+#main-content .education-preview .education-card {
+  grid-template-columns: minmax(0,1fr);
+  height: auto;
+  min-height: 188px;
+  align-content: center;
+}
+@media (min-width:1181px) {
+  #main-content .education-preview .education-card { min-height: 238px; }
+}
+#main-content .ehy-section .ehy-pf-card .ehy-project-body {
+  background: transparent;
+}
