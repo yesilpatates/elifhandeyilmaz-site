@@ -102,7 +102,8 @@
   text-wrap: wrap;
 }
 #main-content > .about .about-content {
-  max-width: min(100%, 960px);
+  max-width: none;
+  width: 100%;
 }
 #main-content > .about .section-heading .eyebrow,
 #main-content > .contact .contact-panel .eyebrow,
@@ -333,31 +334,13 @@ body .contact-picker > .button { gap: 5px; }
   body .contact-picker > .button { white-space: normal; text-align: center; }
 }
 
-/* Guide title occupies the full heading width; its ancillary link fits below. */
-#main-content .education-preview .section-heading.compact {
-  container-type: inline-size;
-  display: grid;
-  grid-template-columns: minmax(0,1fr);
-  align-content: end;
-  gap: 5px;
-}
-#main-content .education-preview .section-heading.compact h2 {
-  font-size: clamp(.875rem,6.2cqi,1.5rem);
-  white-space: nowrap;
-  text-wrap: nowrap;
-  line-height: 1.25;
-  max-width: none;
-}
-#main-content .education-preview .section-heading.compact .text-link {
-  justify-self: end;
-  margin: 0;
-}
-
 /* Portfolio categories: keep layout and existing animated outlines,
    but give each resting tile more visual definition. */
 #main-content .ehy-section .ehy-pf-card {
   background: var(--surface);
-  border-color: color-mix(in srgb,var(--c) 42%,var(--line));
+  border: 2px solid color-mix(in srgb,var(--c) 65%,var(--line));
+  --line-weight: 2px;
+  --dot-size: 7px;
   box-shadow: 0 4px 14px rgba(11,22,36,.045);
 }
 #main-content .ehy-section .ehy-pf-card::before {
@@ -377,16 +360,197 @@ body .contact-picker > .button { gap: 5px; }
   box-shadow: 0 6px 18px color-mix(in srgb,var(--c) 10%,transparent);
 }
 
-/* Keep the single-column guide text within its own panel on all breakpoints. */
-#main-content .education-preview .education-card {
-  grid-template-columns: minmax(0,1fr);
-  height: auto;
-  min-height: 188px;
-  align-content: center;
-}
-@media (min-width:1181px) {
-  #main-content .education-preview .education-card { min-height: 238px; }
-}
 #main-content .ehy-section .ehy-pf-card .ehy-project-body {
   background: transparent;
+}
+
+/* Compact, aligned summary panels; titles and links share a row when space allows. */
+#main-content .home-overview .overview-grid {
+  align-items: stretch;
+}
+#main-content .home-overview .overview-block {
+  container-type: inline-size;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+#main-content .home-overview .section-heading.compact {
+  min-height: 0;
+  height: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+  margin-bottom: 14px;
+}
+#main-content .home-overview .section-heading.compact > div {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+#main-content .home-overview .section-heading.compact h2 {
+  font-size: clamp(.875rem,5.2cqi,1.5rem);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  max-width: none;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+#main-content .home-overview .section-heading.compact .text-link {
+  font-size: clamp(.68rem,3.2cqi,.875rem);
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin: 0 0 1px auto;
+}
+#main-content .home-overview :is(.mini-project-grid,.service-mini-grid,.education-card) {
+  min-height: 0;
+  height: auto;
+  align-content: start;
+  align-items: start;
+  margin-bottom: 0;
+}
+#main-content .home-overview .featured .mini-project {
+  height: auto;
+  min-height: 0;
+  align-self: stretch;
+}
+#main-content .home-overview .featured .mini-art {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 4/3;
+  min-height: 0;
+}
+#main-content .home-overview .featured .mini-project > div:last-child {
+  min-height: 0;
+  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  padding: 8px 4px;
+  text-align: center;
+}
+#main-content .home-overview .featured .mini-project strong {
+  overflow: visible;
+  white-space: normal;
+  text-wrap: balance;
+  font-size: clamp(.65rem,2.95cqi,.82rem);
+  line-height: 1.3;
+}
+#main-content .home-overview .featured .mini-project small { display: none; }
+#main-content .home-overview .education-preview .education-card {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  max-width: none;
+  align-content: start;
+  align-items: start;
+}
+#main-content .home-overview .education-preview .education-card-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+#main-content .home-overview .education-preview .education-card p {
+  max-width: none;
+}
+@media (min-width:1181px) {
+  #main-content .home-overview .overview-grid {
+    grid-template-columns: minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1.3fr);
+  }
+  #main-content .home-overview .featured .mini-project-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 8px;
+  }
+}
+@media (max-width:560px) {
+  #main-content .home-overview .featured .mini-project strong { font-size: .82rem; }
+}
+/* The opening bio uses the full content measure even when details are collapsed. */
+#main-content > .about .about-grid,
+#main-content > .about .about-content,
+#main-content > .about .about-content :is(.lead,.about-details,.about-details-copy,p) {
+  max-width: none;
+}
+#main-content > .about .about-content .about-intro-extra {
+  font-weight: 400;
+}
+/* Only the contact topic chips join the existing shimmer controls. */
+#main-content .contact-picker .contact-chip {
+  --topic-fill: #142332;
+  --topic-ink: rgba(255,255,255,.88);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(var(--topic-fill),var(--topic-fill)) padding-box,
+    linear-gradient(110deg,var(--accent) 0%,var(--accent) 20%,#a6edef 35%,var(--accent) 48%,var(--accent) 65%,var(--accent) 79%,#b8f3f4 88%,var(--accent) 100%) border-box;
+  background-size: 100% 100%,250% 100%;
+  background-position: 0 0,0 50%;
+  color: var(--topic-ink);
+  transition: background-position .8s ease,box-shadow .35s ease,transform .15s ease;
+}
+#main-content .contact-picker .contact-chip[aria-pressed="true"] {
+  --topic-fill: var(--accent);
+  --topic-ink: var(--bg);
+}
+#main-content .contact-picker .contact-chip:is(:hover,:focus-visible,:active) {
+  border-color: transparent;
+  background-position: 0 0,100% 50%;
+  color: var(--topic-ink);
+  box-shadow: 0 3px 14px #18b7c52c;
+}
+@media (hover:none) {
+  #main-content .contact-picker .contact-chip { animation: ehy-button-shimmer 5s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #main-content .contact-picker .contact-chip {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width:1181px) {
+  #main-content .home-overview .section-heading.compact {
+    min-height: 52px;
+  }
+  #main-content .home-overview .section-heading.compact h2 {
+    font-size: clamp(1rem,1.55vw,1.5rem);
+  }
+}
+
+/* Keep the service summaries as three full-width rows, not narrow columns. */
+#main-content .home-overview .services-preview .service-mini-grid {
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+#main-content .home-overview .services-preview .service-mini-grid > :is(.service-mini-card,span) {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 10px;
+  min-height: 36px;
+  aspect-ratio: auto;
+  padding: 7px 10px;
+  border-radius: 10px;
+}
+#main-content .home-overview .services-preview .service-mini-grid .service-mini-title {
+  max-width: none;
+  text-align: left !important;
+}
+#main-content .home-overview .services-preview .service-mini-grid > span br { display: none; }
+@media(min-width:701px) {
+  #main-content .home-overview .featured .mini-project-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 8px;
+  }
+}
+
+#main-content .home-overview .services-preview .service-mini-grid .service-mini-icon {
+  width: 18px !important;
+  height: 18px !important;
 }
