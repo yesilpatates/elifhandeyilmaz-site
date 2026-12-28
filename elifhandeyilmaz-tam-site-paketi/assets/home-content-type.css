@@ -1,0 +1,90 @@
+/* Homepage content typography only. Header and hero remain untouched. */
+#main-content {
+  --home-heading: clamp(1.55rem, 2.1vw, 2rem);
+  --home-card-heading: clamp(1rem, 1.2vw, 1.0625rem);
+  --home-body: clamp(.9375rem, 1vw, 1rem);
+}
+#main-content > .about.section {
+  padding-block: clamp(42px, 4.8vw, 68px);
+}
+#main-content > .about .section-heading {
+  margin-bottom: 0;
+}
+#main-content > .about .section-heading h2,
+#main-content > .ehy-section h2,
+#main-content > .contact .contact-panel h2 {
+  font-size: var(--home-heading);
+  font-weight: 600;
+  line-height: 1.23;
+  letter-spacing: -.025em;
+}
+#main-content > .about .about-content .lead {
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+#main-content > .about .about-content p:not(.lead) {
+  font-size: var(--home-body);
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+#main-content > .about .about-details {
+  margin: 0 0 16px;
+}
+#main-content > .about .about-details summary {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  gap: .5em;
+  min-height: 44px;
+  color: var(--accent-dark);
+  font-size: .9375rem;
+  font-weight: 600;
+  list-style: none;
+}
+#main-content > .about .about-details summary::-webkit-details-marker { display:none; }
+#main-content > .about .about-details summary::after {
+  content: "";
+  width: .5em;
+  height: .5em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+#main-content > .about .about-details[open] summary::after {
+  transform: rotate(225deg) translate(-1px,-1px);
+}
+#main-content > .about .about-details summary:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+#main-content > .about .about-details summary:hover { text-decoration: underline; }
+#main-content > .about .about-details [data-when-open],
+#main-content > .about .about-details[open] [data-when-closed] { display:none; }
+#main-content > .about .about-details[open] [data-when-open] { display:inline; }
+#main-content > .about .about-details-copy { margin-top: 10px; }
+#main-content > .ehy-section {
+  padding-block: clamp(42px, 4.7vw, 64px);
+}
+#main-content > .ehy-section h2 {
+  margin-bottom: clamp(20px, 2.5vw, 30px);
+}
+#main-content > .ehy-section .ehy-head-row h2 { margin-bottom: clamp(20px, 2.5vw, 30px); }
+#main-content > .ehy-section .ehy-training-head h2 { margin-bottom: 8px; }
+#main-content > .ehy-section .ehy-pf-card h3,
+#main-content > .ehy-section .ehy-edu h3,
+#main-content > .ehy-section .ehy-sk h3,
+#main-content > .ehy-section .ehy-tl h3 {
+  font-size: var(--home-card-heading);
+  line-height: 1.35;
+}
+#main-content > .ehy-section .ehy-tl .ehy-desc {
+  font-size: .875rem;
+  line-height: 1.65;
+}
+#main-content > .ehy-section .ehy-training-head p:not(.ehy-eyebrow),
+#main-content > .contact .contact-panel p { font-size: var(--home-body); line-height: 1.65; }
+@media(max-width:900px){
+  #main-content > .about .about-grid { gap: 20px; }
+}
