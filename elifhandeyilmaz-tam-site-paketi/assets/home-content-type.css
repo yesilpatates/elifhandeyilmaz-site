@@ -88,3 +88,72 @@
 @media(max-width:900px){
   #main-content > .about .about-grid { gap: 20px; }
 }
+
+/* Common section heading treatment: the Experience eyebrow is the reference. */
+#main-content > .about .about-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+#main-content > .about .section-heading,
+#main-content > .about .section-heading h2,
+#main-content > .ehy-section h2,
+#main-content > .contact .contact-panel h2 {
+  max-width: none;
+  text-wrap: wrap;
+}
+#main-content > .about .about-content {
+  max-width: min(100%, 960px);
+}
+#main-content > .about .section-heading .eyebrow,
+#main-content > .contact .contact-panel .eyebrow,
+#main-content > .home-overview .section-heading.compact .eyebrow {
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  font-weight: 500;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.7;
+}
+#main-content > .about .section-heading .eyebrow::before,
+#main-content > .contact .contact-panel .eyebrow::before,
+#main-content > .home-overview .section-heading.compact .eyebrow::before {
+  content: "";
+  flex: 0 0 24px;
+  width: 24px;
+  height: 2px;
+  background: var(--accent);
+}
+#main-content > .home-overview .section-heading.compact .eyebrow {
+  font-size: 10px;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+#main-content > .home-overview .section-heading.compact .eyebrow::before {
+  flex-basis: 16px;
+  width: 16px;
+}
+#main-content > .contact .contact-heading {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+#main-content > .contact .contact-panel {
+  row-gap: 24px;
+}
+#main-content > .contact .contact-panel .contact-heading h2 {
+  margin: 0;
+  font-size: var(--home-heading);
+  line-height: 1.23;
+}
+#main-content > .contact .contact-panel .contact-copy p {
+  margin-top: 0;
+}
+#main-content > .contact .contact-panel .contact-picker {
+  padding-top: 0;
+}
+@media (max-width: 900px) {
+  #main-content > .about .about-grid { gap: 14px; }
+}
