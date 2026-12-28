@@ -236,7 +236,7 @@
 }
 /* Compact cursor halo with a slightly sharper edge. */
 body > .cursor-glow {
-  transform: translate3d(-50%, -50%, 0) scale(.45);
+  transform: translate3d(-50%, -50%, 0) scale(.27);
   filter: blur(8.5px);
 }
 
