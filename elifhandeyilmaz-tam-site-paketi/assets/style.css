@@ -6,7 +6,7 @@
   --muted: #68707a;
   --line: #e7ded2;
   --accent: #18b7c5;
-  --accent-dark: #087d88;
+  --accent-dark: var(--accent);
   --shadow: 0 22px 60px rgba(15, 26, 40, 0.08);
   --radius: 22px;
   --container: 1440px;

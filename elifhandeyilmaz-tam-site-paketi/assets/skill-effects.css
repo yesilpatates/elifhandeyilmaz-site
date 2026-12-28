@@ -25,7 +25,7 @@
 @keyframes ehy-app-glow{0%,15%,100%{box-shadow:0 1px 2px #0b16241a} 7%{box-shadow:0 0 9px color-mix(in srgb,var(--glow) 60%,transparent)}}
 @media(hover:none){#yetkinlikler .ehy-app{animation:ehy-app-glow 8s var(--stagger,0s) infinite} #yetkinlikler .ehy-app .shine::before{animation:ehy-app-cycle 8s var(--stagger,0s) infinite}}
 /* Turquoise gradient on existing secondary action buttons. Text and shape unchanged. */
-.button.button-secondary.ehy-shimmer{border:1px solid transparent;background:linear-gradient(#fbf8f2,#fbf8f2) padding-box,linear-gradient(110deg,#087d88 0%,#18b7c5 20%,#a6edef 35%,#18b7c5 48%,#087d88 65%,#18b7c5 79%,#b8f3f4 88%,#087d88 100%) border-box;background-size:100% 100%,250% 100%;background-position:0 0,0 50%;transition:background-position .8s ease,box-shadow .35s ease,transform .15s ease;color:var(--ink)}
+.button.button-secondary.ehy-shimmer{border:2px solid transparent;background:linear-gradient(#fbf8f2,#fbf8f2) padding-box,linear-gradient(110deg,#18b7c5 0%,#18b7c5 20%,#a6edef 35%,#18b7c5 48%,#18b7c5 65%,#18b7c5 79%,#b8f3f4 88%,#18b7c5 100%) border-box;background-size:100% 100%,250% 100%;background-position:0 0,0 50%;transition:background-position .8s ease,box-shadow .35s ease,transform .15s ease;color:var(--ink)}
 .button.button-secondary.ehy-shimmer:hover,.button.button-secondary.ehy-shimmer:focus-visible,.button.button-secondary.ehy-shimmer:active{background-position:0 0,100% 50%;box-shadow:0 3px 14px #18b7c52c;color:var(--ink);transform:none}
 .button.button-secondary.ehy-shimmer:active{transform:scale(.98)}
 @keyframes ehy-button-shimmer{0%,100%{background-position:0 0,0 50%}50%{background-position:0 0,100% 50%}}

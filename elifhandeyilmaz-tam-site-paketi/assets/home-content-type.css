@@ -246,52 +246,56 @@ body > .cursor-glow {
   filter: blur(8.5px);
 }
 
-/* Shared action-button treatment. Keep selection and primary/secondary hierarchy. */
-body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip) {
-  border: 2px solid transparent;
-  background: linear-gradient(var(--action-fill,#fbf8f2),var(--action-fill,#fbf8f2)) padding-box,
-    linear-gradient(110deg,#087d88 0%,#18b7c5 20%,#a6edef 35%,#18b7c5 48%,#087d88 65%,#18b7c5 79%,#b8f3f4 88%,#087d88 100%) border-box;
-  background-size: 100% 100%,250% 100%;
-  background-position: 0 0,0 50%;
-  color: var(--action-ink,var(--ink));
-  transition: background-position .8s ease,box-shadow .35s ease,transform .15s ease;
-}
-body .button-primary {
-  --action-fill: var(--accent);
-  --action-ink: var(--ink);
+/* Brand teal is the timeline dot colour. Restrict shimmer to key email/CV actions. */
+body .button-primary,
+body .button-primary:hover,
+body .button-whatsapp,
+body .button-whatsapp:hover,
+body .ehy-more:hover {
+  color: var(--bg);
 }
 body .button-whatsapp {
-  --action-fill: #168349;
-  --action-ink: #fff;
+  background: #168349;
+  border: 1px solid #168349;
 }
-body .language-switch { --action-ink: var(--accent-dark); }
-body #ehy-filters button { --action-fill: var(--surface); --action-ink: var(--muted); }
-#main-content #ehy-filters button.ehy-on {
-  --action-fill: var(--accent);
-  --action-ink: var(--ink);
-  border-color: transparent;
+body .button-whatsapp:hover {
+  background: #1b9854;
+  border-color: #1b9854;
 }
-body .contact-chip { --action-fill: #142332; --action-ink: #fff; }
+#main-content #ehy-filters button.ehy-on,
+#main-content #ehy-filters button.ehy-on em,
 body .contact-chip[aria-pressed="true"] {
-  --action-fill: var(--accent);
-  --action-ink: var(--ink);
+  color: var(--bg);
 }
-body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip):is(:hover,:focus-visible,:active) {
+#main-content #ehy-filters button.ehy-on em { opacity: 1; }
+body .contact-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+body .button:is(.ehy-shimmer,[data-contact-modal-open]) {
+  --action-fill: var(--bg);
+  --action-ink: var(--ink);
+  border: 2px solid transparent;
+  background: linear-gradient(var(--action-fill),var(--action-fill)) padding-box,
+    linear-gradient(110deg,var(--accent) 0%,var(--accent) 20%,#a6edef 35%,var(--accent) 48%,var(--accent) 65%,var(--accent) 79%,#b8f3f4 88%,var(--accent) 100%) border-box;
+  background-size: 100% 100%,250% 100%;
+  background-position: 0 0,0 50%;
+  color: var(--action-ink);
+  transition: background-position .8s ease,box-shadow .35s ease,transform .15s ease;
+}
+body .button.button-primary[data-contact-modal-open] {
+  --action-fill: var(--accent);
+  --action-ink: var(--bg);
+}
+body .button:is(.ehy-shimmer,[data-contact-modal-open]):is(:hover,:focus-visible,:active) {
   background-position: 0 0,100% 50%;
-  color: var(--action-ink,var(--ink));
+  color: var(--action-ink);
   border-color: transparent;
   box-shadow: 0 3px 14px #18b7c52c;
 }
-body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip):active {
-  transform: scale(.98);
-}
+body .button:is(.ehy-shimmer,[data-contact-modal-open]):active { transform: scale(.98); }
 @media (hover:none) {
-  body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip) {
-    animation: ehy-button-shimmer 5s ease-in-out infinite;
-  }
+  body .button:is(.ehy-shimmer,[data-contact-modal-open]) { animation: ehy-button-shimmer 5s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion:reduce) {
-  body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip) {
+  body .button:is(.ehy-shimmer,[data-contact-modal-open]) {
     animation: none !important;
     transition: none !important;
     transform: none !important;
