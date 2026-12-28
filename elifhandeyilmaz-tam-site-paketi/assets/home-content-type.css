@@ -228,3 +228,13 @@
     gap: 10px;
   }
 }
+
+/* Use the same readable teal for the certificate label and active filter. */
+#main-content #ehy-filters button.ehy-on {
+  background-color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+/* Halve the complete cursor halo (including blur and inner glow). */
+body > .cursor-glow {
+  transform: translate3d(-50%, -50%, 0) scale(.5);
+}
