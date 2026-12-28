@@ -1,6 +1,8 @@
 
 
-.ehy-section{max-width:1040px;margin:0 auto;padding:72px 16px;}
+/* Keep the content edges aligned with the shared .container on every breakpoint. */
+.ehy-section{width:min(calc(100% - 48px),var(--container));max-width:none;margin:0 auto;padding:72px 0;}
+@media (max-width:900px){.ehy-section{width:min(calc(100% - 32px),var(--container));}}
 .ehy-section+.ehy-section{border-top:1px solid var(--line);}
 
 /* Bölüm başlığı — mevcut sitedeki küçük etiket + büyük başlık yapısı */
@@ -212,6 +214,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   transition: all 0.3s ease-in-out;
 }
 .ehy-fx-line.ehy-fx-horizontal {
+  left: 0;
   height: var(--line-weight);
   width: 100%;
   background-image: repeating-linear-gradient(
