@@ -1,4 +1,4 @@
-/* Homepage content typography only. Header and hero remain untouched. */
+/* Homepage typography. Preserve the hero; adjust navigation text only. */
 #main-content {
   --home-heading: clamp(1.55rem, 2.1vw, 2rem);
   --home-card-heading: clamp(1rem, 1.2vw, 1.0625rem);
@@ -156,4 +156,75 @@
 }
 @media (max-width: 900px) {
   #main-content > .about .about-grid { gap: 14px; }
+}
+
+/* Larger, readable navigation without changing the logo or hero. */
+.site-header .main-nav {
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  font-weight: 600;
+}
+@media (min-width: 901px) {
+  .site-header .main-nav {
+    gap: clamp(12px, 1.8vw, 26px);
+  }
+  .site-header .main-nav a { white-space: nowrap; }
+}
+@media (max-width: 900px) {
+  .site-header .main-nav { font-size: 1.0625rem; }
+}
+
+/* Match every section eyebrow and its rule to the exact same teal. */
+#main-content > .ehy-section .ehy-eyebrow::before,
+#main-content > .about .section-heading .eyebrow::before,
+#main-content > .contact .contact-panel .eyebrow::before,
+#main-content > .home-overview .section-heading.compact .eyebrow::before {
+  background-color: currentColor;
+}
+
+/* Experience: one consistent text hierarchy instead of mixed small sizes. */
+#main-content > #deneyim {
+  --experience-body: clamp(.9375rem, 1.15vw, 1rem);
+  --experience-meta: clamp(.8125rem, 1vw, .875rem);
+}
+#main-content > #deneyim .ehy-tl h3 {
+  font-size: clamp(1.125rem, 1.45vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 6px 0 3px;
+}
+#main-content > #deneyim .ehy-tl .ehy-role,
+#main-content > #deneyim .ehy-tl .ehy-desc {
+  font-size: var(--experience-body);
+  line-height: 1.65;
+}
+#main-content > #deneyim .ehy-tl .ehy-role { font-weight: 500; opacity: 1; }
+#main-content > #deneyim .ehy-tl .ehy-desc { max-width: 76ch; }
+#main-content > #deneyim .ehy-date,
+#main-content > #deneyim .ehy-stat span,
+#main-content > #deneyim .ehy-more {
+  font-size: var(--experience-meta);
+}
+#main-content > #deneyim .ehy-tags span,
+#main-content > #deneyim .ehy-badge { font-size: .75rem; }
+@media (max-width: 560px) {
+  #main-content > #deneyim .ehy-stat span { font-size: .75rem; }
+}
+
+/* Only the curated landscape lesson is featured on the homepage. */
+#main-content > #egitim-videolari .ehy-training-feature {
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  max-width: 900px;
+  gap: 24px;
+  margin-bottom: 0;
+}
+#main-content > #egitim-videolari .ehy-training-feature .ehy-training-body strong {
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  #main-content > #egitim-videolari .ehy-training-feature {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 10px;
+  }
 }
