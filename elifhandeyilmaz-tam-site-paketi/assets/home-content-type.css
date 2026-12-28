@@ -234,7 +234,60 @@
   background-color: var(--accent-dark);
   border-color: var(--accent-dark);
 }
-/* Halve the complete cursor halo (including blur and inner glow). */
+/* Compact cursor halo with a slightly sharper edge. */
 body > .cursor-glow {
-  transform: translate3d(-50%, -50%, 0) scale(.5);
+  transform: translate3d(-50%, -50%, 0) scale(.45);
+  filter: blur(8.5px);
+}
+
+/* Shared action-button treatment. Keep selection and primary/secondary hierarchy. */
+body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip) {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--action-fill,#fbf8f2),var(--action-fill,#fbf8f2)) padding-box,
+    linear-gradient(110deg,#087d88 0%,#18b7c5 20%,#a6edef 35%,#18b7c5 48%,#087d88 65%,#18b7c5 79%,#b8f3f4 88%,#087d88 100%) border-box;
+  background-size: 100% 100%,250% 100%;
+  background-position: 0 0,0 50%;
+  color: var(--action-ink,var(--ink));
+  transition: background-position .8s ease,box-shadow .35s ease,transform .15s ease;
+}
+body .button-primary {
+  --action-fill: var(--accent-dark);
+  --action-ink: #fff;
+}
+body .button-whatsapp {
+  --action-fill: #168349;
+  --action-ink: #fff;
+}
+body .language-switch { --action-ink: var(--accent-dark); }
+body #ehy-filters button { --action-fill: var(--surface); --action-ink: var(--muted); }
+#main-content #ehy-filters button.ehy-on {
+  --action-fill: var(--accent-dark);
+  --action-ink: #fff;
+  border-color: transparent;
+}
+body .contact-chip { --action-fill: #142332; --action-ink: #fff; }
+body .contact-chip[aria-pressed="true"] {
+  --action-fill: var(--accent-dark);
+  --action-ink: #fff;
+}
+body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip):is(:hover,:focus-visible,:active) {
+  background-position: 0 0,100% 50%;
+  color: var(--action-ink,var(--ink));
+  border-color: transparent;
+  box-shadow: 0 3px 14px #18b7c52c;
+}
+body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip):active {
+  transform: scale(.98);
+}
+@media (hover:none) {
+  body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip) {
+    animation: ehy-button-shimmer 5s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
 }
