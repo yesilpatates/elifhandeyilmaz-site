@@ -229,10 +229,16 @@
   }
 }
 
-/* Use the same readable teal for the certificate label and active filter. */
+/* The bright brand teal is shared by section labels and selected controls. */
+#main-content > .ehy-section .ehy-eyebrow,
+#main-content > .about .section-heading .eyebrow,
+#main-content > .contact .contact-panel .eyebrow,
+#main-content > .home-overview .section-heading.compact .eyebrow {
+  color: var(--accent);
+}
 #main-content #ehy-filters button.ehy-on {
-  background-color: var(--accent-dark);
-  border-color: var(--accent-dark);
+  background-color: var(--accent);
+  border-color: var(--accent);
 }
 /* Compact cursor halo with a slightly sharper edge. */
 body > .cursor-glow {
@@ -251,8 +257,8 @@ body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chi
   transition: background-position .8s ease,box-shadow .35s ease,transform .15s ease;
 }
 body .button-primary {
-  --action-fill: var(--accent-dark);
-  --action-ink: #fff;
+  --action-fill: var(--accent);
+  --action-ink: var(--ink);
 }
 body .button-whatsapp {
   --action-fill: #168349;
@@ -261,14 +267,14 @@ body .button-whatsapp {
 body .language-switch { --action-ink: var(--accent-dark); }
 body #ehy-filters button { --action-fill: var(--surface); --action-ink: var(--muted); }
 #main-content #ehy-filters button.ehy-on {
-  --action-fill: var(--accent-dark);
-  --action-ink: #fff;
+  --action-fill: var(--accent);
+  --action-ink: var(--ink);
   border-color: transparent;
 }
 body .contact-chip { --action-fill: #142332; --action-ink: #fff; }
 body .contact-chip[aria-pressed="true"] {
-  --action-fill: var(--accent-dark);
-  --action-ink: #fff;
+  --action-fill: var(--accent);
+  --action-ink: var(--ink);
 }
 body :is(.button, .language-switch, .ehy-more, #ehy-filters button, .contact-chip):is(:hover,:focus-visible,:active) {
   background-position: 0 0,100% 50%;
