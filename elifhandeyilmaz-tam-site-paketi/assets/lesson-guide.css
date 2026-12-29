@@ -31,10 +31,9 @@
 .lesson-video{display:flex;align-items:center;gap:12px;border:1px solid #d6e7e6;border-radius:14px;padding:16px;margin:24px 0;background:#fbf8f2;color:#173440;font-weight:600}
 .lesson-video:focus-visible{outline:3px solid #18B7C5}
 .lesson-video:before{content:"▶";display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;background:#18B7C5;color:#173440;border-radius:50%;font-size:.92rem}
-.video-lesson-preview::after{display:none}
-.video-lesson-play{inset:auto 14px 14px auto;transform:none;width:48px;height:48px;background:#173440;color:#fff}
-.video-lesson-preview:hover .video-lesson-play,.video-lesson-preview:focus-visible .video-lesson-play{transform:scale(1.05)}
 @media(max-width:640px){.lesson-group{margin-top:12px}.lesson-visual{padding:13px}.lesson-table th,.lesson-table td{padding:9px 8px}.lesson-palette{gap:6px}.lesson-palette i{height:34px}}
 
 .lesson-note{border-left:3px solid #18B7C5;padding-left:14px;margin:20px 0!important}
 .guide-page .category,.guide-page .eyebrow{color:#173440}.guide-page .category:before{content:"";display:inline-block;width:8px;height:8px;background:#18B7C5;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+.cmy-original{display:block;width:min(100%,540px);height:auto;margin:0 auto 18px}
